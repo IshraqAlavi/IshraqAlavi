@@ -12,9 +12,9 @@ day = lambda s: dt.date.fromisoformat(s)
 nice = lambda s: f"{day(s).day} {day(s):%b %Y}"
 
 jobs = {}
-def T(text, size, wght=400, italic=False, track=0.0):
-    key = f"{text}|{size}|{wght}|{italic}|{track}"
-    jobs[key] = dict(key=key, text=text, size=size, wght=wght, italic=italic, track=track)
+def T(text, size, wght=400, italic=False, track=0.0, mono=False):
+    key = f"{text}|{size}|{wght}|{italic}|{track}" + ("|mono" if mono else "")
+    jobs[key] = dict(key=key, text=text, size=size, wght=wght, italic=italic, track=track, mono=mono)
     return key
 
 def outline():
@@ -34,14 +34,14 @@ def hero(m):
     if m:
         ops += [("name", pad, 108, T("Ishraq", 104, 420, False, -2.0), "ink", 0),
                 ("name", pad, 204, T("Alavi", 104, 420, False, -2.0), "ink", 6), ("dot", "Alavi", 204, 104),
-                ("t", pad, 262, T("Product builder", 30, 400, True), "tan"),
-                ("t", pad, 310, T("I design and build interfaces, and the", 27), "dim"),
-                ("t", pad, 345, T("systems that have to stand behind them.", 27), "dim")]
+                ("t", pad, 262, T("Product builder & professional button-wirer", 26, 400, True), "tan"),
+                ("t", pad, 310, T("I make the part you touch, then build", 27), "dim"),
+                ("t", pad, 345, T("everything it is quietly hiding.", 27), "dim")]
         line = 386
     else:
         ops += [("name", pad, 188, T("Ishraq Alavi", 172, 420, False, -4.0), "ink", 0), ("dot", "Ishraq Alavi", 188, 172),
-                ("t", pad + 4, 254, T("Product builder", 34, 400, True), "tan"),
-                ("t", pad + 4, 302, T("I design and build interfaces, and the systems that have to stand behind them.", 31), "dim")]
+                ("t", pad + 4, 254, T("Product builder, and a professional wirer of buttons", 34, 400, True), "tan"),
+                ("t", pad + 4, 302, T("I make the part you touch, then build everything it is quietly hiding.", 31), "dim")]
         line = 350
     ops.append(("line", pad, line, W - pad))
     top = line + (8 if m else 10)
@@ -56,21 +56,21 @@ def hero(m):
             ("r", W - pad, y, T(f"{last:%B %Y}", ls), "dim")]
     y += 46 if m else 48
     if m:
-        ops += [("t", pad, y, T("One brick is one commit, stacked by week.", 22, 400, True), "ink"),
-                ("sq", pad, y + 22, "tan"), ("t", pad + 20, y + 34, T("public repos", 20), "dim"),
-                ("sq", pad + 180, y + 22, "brick"), ("t", pad + 200, y + 34, T("private repos", 20), "dim")]
+        ops += [("t", pad, y, T("Every brick is a commit. Weeks pile up.", 22, 400, True), "ink"),
+                ("sq", pad, y + 22, "tan"), ("t", pad + 20, y + 34, T("in the open", 20), "dim"),
+                ("sq", pad + 180, y + 22, "brick"), ("t", pad + 200, y + 34, T("closed doors", 20), "dim")]
         H = y + 66
     else:
-        ops += [("t", pad, y, T("What stands behind it: one brick is one commit, stacked by week.", 25, 400, True), "ink"),
-                ("sq", W - pad - 318, y - 13, "tan"), ("t", W - pad - 298, y, T("public", 21), "dim"),
-                ("sq", W - pad - 196, y - 13, "brick"), ("t", W - pad - 176, y, T("private repositories", 21), "dim")]
+        ops += [("t", pad, y, T("Under the floorboards: every brick is a commit, week by week.", 25, 400, True), "ink"),
+                ("sq", W - pad - 362, y - 13, "tan"), ("t", W - pad - 342, y, T("in the open", 21), "dim"),
+                ("sq", W - pad - 208, y - 13, "brick"), ("t", W - pad - 188, y, T("behind closed doors", 21), "dim")]
         H = y + 40
     return W, int(H), ops
 
 def ledger(m):
     W, pad = (600, 30) if m else (1200, 64)
-    figs = [(f"{D['commits']:,}", "commits"), (str(D["prsMerged"]), "pull requests merged"),
-            (str(D["activeDays"]), "days with a commit"), (str(D["repos"]), "repositories")]
+    figs = [(f"{D['commits']:,}", "times I hit commit"), (str(D["prsMerged"]), "pull requests landed"),
+            (str(D["activeDays"]), "days I showed up"), (str(D["repos"]), "repos I have poked at")]
     ops = []
     for i, (n, label) in enumerate(figs):
         if m:
@@ -82,7 +82,7 @@ def ledger(m):
     y = 342 if m else 248
     ops.append(("line", pad, y, W - pad))
     y += 46
-    ops.append(("t", pad, y, T("Commits by each repository’s main language" if not m else "Commits, by repository language", 24 if m else 25, 400, True), "ink"))
+    ops.append(("t", pad, y, T("What I speak, judging by where the commits went" if not m else "What I speak, by commit", 24 if m else 25, 400, True), "ink"))
     y += 22
     total = sum(n for _, n in D["languages"])
     langs = D["languages"][:3]
@@ -100,10 +100,10 @@ def ledger(m):
         x, yy = (pad + (i % 2) * 280, y + (i // 2) * 36) if m else (pad + i * 232, y)
         ops += [("sq", x, yy - 14, c), ("t", x + 22, yy, T(f"{name} {round(100 * n / total)}%", 22), "dim")]
     y += (36 if m else 0) + 46
-    note = f"{nice(D['from'])} to {nice(D['to'])}. Default branches, public and private."
+    note = f"Counted {nice(D['from'])} to {nice(D['to'])}, default branches, open doors and closed."
     if m:
         ops += [("t", pad, y, T(f"{nice(D['from'])} to {nice(D['to'])}.", 19), "dim"),
-                ("t", pad, y + 27, T("Default branches, public and private.", 19), "dim")]
+                ("t", pad, y + 27, T("Default branches, all doors.", 19), "dim")]
         y += 27
     else:
         ops.append(("t", pad, y, T(note, 20), "dim"))
@@ -160,7 +160,7 @@ def signal(m, theme):
         css.append(f".n{i}{{animation:n{i} 7s linear infinite}}@keyframes n{i}{{{frames}}}")
     css.append("}")
 
-    title = "A click travels from the interface through logic and API to the data, and back."
+    title = "One tap travels from what you see, through the thinking and the messenger, to the memory, and back."
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{title}">',
          f"<title>{title}</title><style>{''.join(css)}</style>",
          f'<rect width="{W}" height="{H}" rx="14" fill="{c["bg"]}"/>',
@@ -242,13 +242,19 @@ def render(layout, theme, G, title):
     o.append("</svg>")
     return "\n".join(o)
 
+ASK_TEXT = "got something worth building?"
+ASK = T(ASK_TEXT, 22, 500, mono=True)
+LINKS = {"ishraq.bd": ("site", "https://ishraq.bd"),
+         "linkedin": ("linkedin", "https://linkedin.com/in/ishraqalavi"),
+         "x / @IshraqAlavi": ("x", "https://x.com/IshraqAlavi")}
+CHIPS = {label: T(label, 19, 500, mono=True) for label in LINKS}
 layouts = {"hero": (hero(False), hero(True)), "ledger": (ledger(False), ledger(True))}
-SIG = {"head": T("One click, all the way down and back.", 30, 400, True),
-       "names": [T(n, 23) for n in ("Interface", "Logic", "API", "Data")], "send": T("Send", 25, 500)}
+SIG = {"head": T("You tap once. All of this wakes up.", 30, 400, True),
+       "names": [T(n, 23) for n in ("What you see", "The thinking", "The messenger", "The memory")], "send": T("Go", 25, 500)}
 G = outline()
 titles = {
-    "signal": "A click travels from the interface through logic and API to the data, and back.",
-    "hero": f"Ishraq Alavi, product builder. A chart of {D['commits']} commits by week, {nice(D['from'])} to {nice(D['to'])}.",
+    "signal": "One tap travels from what you see, through the thinking and the messenger, to the memory, and back.",
+    "hero": f"Ishraq Alavi, product builder. I make the part you touch, then build what it hides. A chart of {D['commits']} commits by week, {nice(D['from'])} to {nice(D['to'])}.",
     "ledger": f"{D['commits']} commits, {D['prsMerged']} pull requests merged, {D['activeDays']} days with a commit, {D['repos']} repositories.",
 }
 (ROOT / "assets").mkdir(exist_ok=True)
@@ -260,6 +266,47 @@ for name, (wide, narrow) in layouts.items():
 for theme in THEMES:
     (ROOT / f"assets/signal-{theme}.svg").write_text(signal(False, theme))
     (ROOT / f"assets/signal-{theme}-narrow.svg").write_text(signal(True, theme))
+
+def chip(label, theme, primary):
+    c = THEMES[theme]
+    g = G[CHIPS[label]]
+    W, H = int(g["w"] + 44), 52
+    fill, ink = (c["tan"], c["bg"]) if primary else (c["bg"], c["ink"])
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{label}"><title>{label}</title>'
+            f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="10" fill="{fill}" stroke="{c["tan"]}" stroke-width="2"/>'
+            f'<path transform="translate(22 33)" fill="{ink}" d="{g["d"]}"/></svg>'), W
+
+
+def prompt(theme):
+    c = THEMES[theme]
+    g = G[ASK]
+    W, H = int(g["w"] + 100), 60
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{ASK_TEXT}"><title>{ASK_TEXT}</title>'
+            "<style>@media (prefers-reduced-motion:no-preference){.c{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}}</style>"
+            f'<rect width="{W}" height="{H}" rx="10" fill="{c["bg"]}"/>'
+            f'<path d="M22 21l10 9-10 9" fill="none" stroke="{c["tan"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path transform="translate(48 37)" fill="{c["ink"]}" d="{g["d"]}"/>'
+            f'<rect class="c" x="{g["w"] + 58:.0f}" y="19" width="12" height="23" fill="{c["tan"]}"/></svg>'), W
+
+
+WIDTHS = {}
+for theme in THEMES:
+    svg, WIDTHS["ask"] = prompt(theme)
+    (ROOT / f"assets/ask-{theme}.svg").write_text(svg)
+    for i, (label, (slug, _)) in enumerate(LINKS.items()):
+        svg, WIDTHS[slug] = chip(label, theme, i == 0)
+        (ROOT / f"assets/link-{slug}-{theme}.svg").write_text(svg)
+
+
+def small(name, alt):
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
+            f'<img alt="{alt}" src="assets/{name}-light.svg" width="{WIDTHS[name.removeprefix("link-")]}"></picture>')
+
+
+def footer():
+    links = "\n".join(f'<a href="{url}">{small("link-" + slug, label)}</a>' for label, (slug, url) in LINKS.items())
+    return f'<p align="center">{small("ask", ASK_TEXT)}</p>\n<p align="center">\n{links}\n</p>'
+
 
 def picture(name):
     return f"""<picture>
@@ -277,6 +324,6 @@ def picture(name):
 
 {picture("ledger")}
 
-If the work is a fit, write: [ishraq.bd](https://ishraq.bd) · [LinkedIn](https://linkedin.com/in/ishraqalavi) · [X](https://x.com/IshraqAlavi)
+{footer()}
 """)
 print("ok")

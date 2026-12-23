@@ -2,11 +2,13 @@
 // stdin: JSON [{key,text,size,wght,italic,track}]  stdout: JSON {key:{d,w}}
 import Foundation
 import CoreText
-struct Job: Decodable { let key: String; let text: String; let size: Double; let wght: Double; let italic: Bool; let track: Double }
+struct Job: Decodable { let key: String; let text: String; let size: Double; let wght: Double; let italic: Bool; let track: Double; let mono: Bool }
 let dir = NSHomeDirectory() + "/Library/Fonts/"
 func font(_ j: Job) -> CTFont {
     let file = j.italic ? "Newsreader-Italic-VariableFont_opsz,wght.ttf" : "Newsreader-VariableFont_opsz,wght.ttf"
-    let ds = CTFontManagerCreateFontDescriptorsFromURL(URL(fileURLWithPath: dir + file) as CFURL) as! [CTFontDescriptor]
+    // JetBrains Mono (OFL) lives in build/fonts/, which is not committed
+    let mono = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("fonts/jetbrainsmono.ttf")
+    let ds = CTFontManagerCreateFontDescriptorsFromURL((j.mono ? mono : URL(fileURLWithPath: dir + file)) as CFURL) as! [CTFontDescriptor]
     let opsz = min(72, max(14, j.size / 1.6))
     let v: [NSNumber: NSNumber] = [NSNumber(value: 0x6F70737A): NSNumber(value: opsz), NSNumber(value: 0x77676874): NSNumber(value: j.wght)]
     let d = CTFontDescriptorCreateCopyWithAttributes(ds[0], [kCTFontVariationAttribute: v] as CFDictionary)
