@@ -8,10 +8,10 @@
 </a>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/signal-dark-narrow.svg">
-  <source media="(max-width: 600px)" srcset="assets/signal-light-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/signal-dark.svg">
-  <img alt="One tap travels from what you see, through the thinking and the messenger, to the memory, and back." src="assets/signal-light.svg" width="100%">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/mascot-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="assets/mascot-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mascot-dark.svg">
+  <img alt="Meet Dot, who does the wiring: typing away, spotting a bug, flicking it off and looking pleased." src="assets/mascot-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -24,6 +24,6 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ask-dark.svg"><img alt="got something worth building?" src="assets/ask-light.svg" width="482"></picture></p>
 <p align="center">
 <a href="https://ishraq.bd"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-site-dark.svg"><img alt="ishraq.bd" src="assets/link-site-light.svg" width="146"></picture></a>
-<a href="https://linkedin.com/in/ishraqalavi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img alt="linkedin" src="assets/link-linkedin-light.svg" width="135"></picture></a>
-<a href="https://x.com/IshraqAlavi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-x-dark.svg"><img alt="x / @IshraqAlavi" src="assets/link-x-light.svg" width="226"></picture></a>
+<a href="https://linkedin.com/in/ishraqalavi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img alt="LinkedIn" src="assets/link-linkedin-light.svg" width="52"></picture></a>
+<a href="https://x.com/IshraqAlavi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-x-dark.svg"><img alt="X" src="assets/link-x-light.svg" width="52"></picture></a>
 </p>

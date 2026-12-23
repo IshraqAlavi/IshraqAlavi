@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Builds assets/*.svg and README.md from build/data.json (aggregate numbers only)."""
-import datetime as dt, json, pathlib, subprocess
+import datetime as dt, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "build"))
+import mascot
 D = json.loads((ROOT / "build/data.json").read_text())
 THEMES = {
     "dark":  dict(bg="#0f0e0c", ink="#e8e2d8", dim="#9a948a", rule="#34312c", tan="#d09a6c", brick="#7d776d"),
@@ -126,69 +128,6 @@ CSS = ("@media (prefers-reduced-motion:no-preference){"
        "@keyframes shine{0%{opacity:.45;transform:none}35%,100%{opacity:.45;transform:translateX(var(--d))}}}")
 
 
-def signal(m, theme):
-    """A click travels from the interface down to the data and back again, on a 7s loop."""
-    c = THEMES[theme]
-    W, H = (600, 848) if m else (1200, 330)
-    pad = 30 if m else 64
-    bw, bh = (300, 130) if m else (206, 150)
-    if m:
-        pos = [(150, 118 + i * 190) for i in range(4)]
-    else:
-        pos = [(pad + i * (bw + (W - 2 * pad - 4 * bw) / 3), 140) for i in range(4)]
-    mid = [(x + bw / 2, y + bh / 2) for x, y in pos]
-    dx, dy = mid[3][0] - mid[0][0], mid[3][1] - mid[0][1]
-    out, back = (18, 28, 38, 48), (56, 66, 76, 84)
-
-    def text(key, x, y, col, center=False):
-        if center:
-            x -= G[key]["w"] / 2
-        return f'<path transform="translate({x:.1f} {y:.1f})" fill="{c[col]}" d="{G[key]["d"]}"/>'
-
-    css = ["@media (prefers-reduced-motion:no-preference){",
-           ".p{animation:travel 7s linear infinite}",
-           f"@keyframes travel{{0%,{out[0]-1}%{{transform:none;opacity:0}}{out[0]}%{{transform:none;opacity:1}}"
-           f"{out[3]}%,{back[0]}%{{transform:translate({dx:.0f}px,{dy:.0f}px);opacity:1}}{back[3]}%{{transform:none;opacity:1}}{back[3]+2}%,100%{{transform:none;opacity:0}}}}",
-           ".cur{animation:cursor 7s cubic-bezier(.5,0,.2,1) infinite}",
-           "@keyframes cursor{0%{transform:translate(46px,34px)}13%,90%{transform:none}100%{transform:translate(46px,34px)}}",
-           ".btn{animation:press 7s linear infinite}@keyframes press{0%,13%,19%,100%{opacity:1}15%{opacity:.35}}",
-           ".ok{animation:done 7s linear infinite}@keyframes done{0%,84%{opacity:0}87%,98%{opacity:1}100%{opacity:0}}",
-           ".tx{animation:send 7s linear infinite}@keyframes send{0%,84%{opacity:1}87%,98%{opacity:0}100%{opacity:1}}"]
-    for i in range(4):
-        hits = sorted({out[i], back[3 - i]})
-        frames = "0%,100%{opacity:0}" + "".join(f"{h-4}%{{opacity:0}}{h}%{{opacity:1}}{h+7}%{{opacity:0}}" for h in hits)
-        css.append(f".n{i}{{animation:n{i} 7s linear infinite}}@keyframes n{i}{{{frames}}}")
-    css.append("}")
-
-    title = "One tap travels from what you see, through the thinking and the messenger, to the memory, and back."
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{title}">',
-         f"<title>{title}</title><style>{''.join(css)}</style>",
-         f'<rect width="{W}" height="{H}" rx="14" fill="{c["bg"]}"/>',
-         text(SIG["head"], pad, 72 if m else 76, "ink")]
-    o.append(f'<path d="M{mid[0][0]} {mid[0][1]}L{mid[3][0]} {mid[3][1]}" stroke="{c["rule"]}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>')
-    # drawn before the boxes, so the signal passes behind them and shows in the gaps
-    o.append(f'<circle class="p" opacity="0" cx="{mid[0][0]}" cy="{mid[0][1]}" r="11" fill="{c["tan"]}"/>')
-    for i, (x, y) in enumerate(pos):
-        cx = x + bw / 2
-        o.append(f'<rect x="{x:.0f}" y="{y}" width="{bw}" height="{bh}" rx="12" fill="{c["bg"]}" stroke="{c["rule"]}" stroke-width="2"/>')
-        o.append(f'<rect class="n{i}" opacity="0" x="{x:.0f}" y="{y}" width="{bw}" height="{bh}" rx="12" fill="none" stroke="{c["tan"]}" stroke-width="4"/>')
-        o.append(text(SIG["names"][i], cx, y + bh - 20, "dim", True))
-        gy, s_ = y + 24, f'fill="none" stroke="{c["ink"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"'
-        if i == 0:
-            o.append(f'<rect class="btn" x="{cx-62:.0f}" y="{gy+12}" width="124" height="46" rx="23" fill="{c["tan"]}"/>')
-            o.append('<g class="tx">' + text(SIG["send"], cx, gy + 43, "bg", True) + "</g>")
-            o.append(f'<path class="ok" opacity="0" d="M{cx-14:.0f} {gy+35}l10 10 19-20" fill="none" stroke="{c["bg"]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
-        elif i == 1:
-            o.append(f'<path {s_} d="M{cx-44:.0f} {gy+34}h28c18 0 14-22 32-22h28M{cx-16:.0f} {gy+34}c18 0 14 22 32 22h28"/>')
-        elif i == 2:
-            o.append(f'<path {s_} d="M{cx-24:.0f} {gy+10}c-18 0-2 22-20 24 18 2 2 24 20 24M{cx+24:.0f} {gy+10}c18 0 2 22 20 24-18 2-2 24-20 24M{cx-8:.0f} {gy+34}h1M{cx+7:.0f} {gy+34}h1"/>')
-        else:
-            o.append(f'<path {s_} d="M{cx-32:.0f} {gy+18}a32 9 0 1 0 64 0a32 9 0 1 0-64 0v36a32 9 0 0 0 64 0v-36M{cx-32:.0f} {gy+36}a32 9 0 0 0 64 0"/>')
-    x0, y0 = mid[0][0] + 34, pos[0][1] + 58
-    o.append(f'<g class="cur"><path transform="translate({x0:.0f} {y0})" d="M0 0v30l8-7 6 13 7-3-6-13h11z" fill="{c["ink"]}" stroke="{c["bg"]}" stroke-width="2"/></g>')
-    o.append("</svg>")
-    return "\n".join(o)
-
 def render(layout, theme, G, title):
     W, H, ops = layout
     c = THEMES[theme]
@@ -245,15 +184,14 @@ def render(layout, theme, G, title):
 ASK_TEXT = "got something worth building?"
 ASK = T(ASK_TEXT, 22, 500, mono=True)
 LINKS = {"ishraq.bd": ("site", "https://ishraq.bd"),
-         "linkedin": ("linkedin", "https://linkedin.com/in/ishraqalavi"),
-         "x / @IshraqAlavi": ("x", "https://x.com/IshraqAlavi")}
+         "LinkedIn": ("linkedin", "https://linkedin.com/in/ishraqalavi"),
+         "X": ("x", "https://x.com/IshraqAlavi")}
 CHIPS = {label: T(label, 19, 500, mono=True) for label in LINKS}
 layouts = {"hero": (hero(False), hero(True)), "ledger": (ledger(False), ledger(True))}
-SIG = {"head": T("You tap once. All of this wakes up.", 30, 400, True),
-       "names": [T(n, 23) for n in ("What you see", "The thinking", "The messenger", "The memory")], "send": T("Go", 25, 500)}
+DOT = {name: T(*args[:2], args[2], args[3], 0.0, args[4]) for name, args in mascot.TEXTS.items()}
 G = outline()
 titles = {
-    "signal": "One tap travels from what you see, through the thinking and the messenger, to the memory, and back.",
+    "mascot": "Meet Dot, who does the wiring: typing away, spotting a bug, flicking it off and looking pleased.",
     "hero": f"Ishraq Alavi, product builder. I make the part you touch, then build what it hides. A chart of {D['commits']} commits by week, {nice(D['from'])} to {nice(D['to'])}.",
     "ledger": f"{D['commits']} commits, {D['prsMerged']} pull requests merged, {D['activeDays']} days with a commit, {D['repos']} repositories.",
 }
@@ -264,11 +202,16 @@ for name, (wide, narrow) in layouts.items():
         (ROOT / f"assets/{name}-{theme}-narrow.svg").write_text(render(narrow, theme, G, titles[name]))
 
 for theme in THEMES:
-    (ROOT / f"assets/signal-{theme}.svg").write_text(signal(False, theme))
-    (ROOT / f"assets/signal-{theme}-narrow.svg").write_text(signal(True, theme))
+    (ROOT / f"assets/mascot-{theme}.svg").write_text(mascot.render(False, THEMES[theme], G, DOT))
+    (ROOT / f"assets/mascot-{theme}-narrow.svg").write_text(mascot.render(True, THEMES[theme], G, DOT))
 
 def chip(label, theme, primary):
     c = THEMES[theme]
+    icon = ROOT / f"build/icons/{LINKS[label][0]}.svg"
+    if icon.exists():
+        art = icon.read_text().replace("<svg ", '<svg x="10" y="10" width="32" height="32" ', 1)
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52" role="img" aria-label="{label}"><title>{label}</title>'
+                f'<rect x="1" y="1" width="50" height="50" rx="10" fill="{c["bg"]}" stroke="{c["tan"]}" stroke-width="2"/>{art}</svg>'), 52
     g = G[CHIPS[label]]
     W, H = int(g["w"] + 44), 52
     fill, ink = (c["tan"], c["bg"]) if primary else (c["bg"], c["ink"])
@@ -320,7 +263,7 @@ def picture(name):
 {picture("hero")}
 </a>
 
-{picture("signal")}
+{picture("mascot")}
 
 {picture("ledger")}
 
