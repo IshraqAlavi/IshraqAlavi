@@ -12,7 +12,8 @@ TEXTS = {
 }
 
 FACE = "#171614"  # Dot's features stay dark on the orange body in both themes
-SKIN = "#d9a06b"
+SKIN = "#dfaa78"
+HAIR = "#1d1815"
 
 
 def _frames(name, stops):
@@ -30,8 +31,8 @@ CSS = "@media (prefers-reduced-motion:no-preference){" + "".join([
     _show("s1", 0, 37), _show("s2", 39, 63), _show("s3", 65, 99),
     _show("open", 0, 66), _show("happy", 68, 99),
     # pupils: down at the screen, then across at the bug, then up as it flies
-    _frames("eyes", "0%,37%{transform:none}42%,58%{transform:translate(9px,1px)}63%{transform:translate(8px,-9px)}68%,100%{transform:none}"),
-    _frames("brow", "0%,37%{transform:none}41%,58%{transform:translateY(-10px)}63%,100%{transform:none}"),
+    _frames("eyes", "0%,37%{transform:none}42%,58%{transform:translate(19px,3px)}63%{transform:translate(17px,-18px)}68%,100%{transform:none}"),
+    _frames("brow", "0%,37%{transform:none}41%,58%{transform:translateY(-26px)}63%,100%{transform:none}"),
     _frames("body", "0%,39%{transform:none}42%{transform:translateY(-9px)}46%,68%{transform:none}72%{transform:translateY(-22px)}76%{transform:none}80%{transform:translateY(-12px)}84%,100%{transform:none}"),
     _frames("flick", "0%,56%{transform:none}59%{transform:rotate(30deg)}62%{transform:rotate(-55deg)}68%,100%{transform:none}"),
     _frames("bug", "0%,14%{transform:translate(190px,0);opacity:0}16%{opacity:1}40%,61%{transform:none;opacity:1}"
@@ -58,24 +59,50 @@ def _scene(c, text):
         o.append(f'<g class="{cls}"{hide}>{text(key, 425, 47, "ink")}</g>')
 
     o.append('<g class="body">')
-    o.append(f'<circle cx="232" cy="156" r="92" fill="{SKIN}"/>')
-    # headphones
-    o.append(f'<path {stroke(width=9)} d="M142 140C142 36 322 36 322 140"/>')
-    for x in (128, 312):
-        o.append(f'<rect x="{x}" y="126" width="24" height="52" rx="11" fill="{c["ink"]}"/>')
-    o.append(f'<g class="brow"><path {face} d="M182 105q18-10 34 0M250 105q18-10 34 0"/></g>')
+    # orange hoodie
+    o.append(f'<path d="M136 252c0-46 42-66 96-66s96 20 96 66z" fill="{c["tan"]}"/>')
+    # The head follows the shape of the face mark it is based on, drawn in the mark's own 890 x 890 space
+    o.append('<g transform="translate(126.7 7) scale(.236)">')
+    o.append(f'<defs><linearGradient id="hair" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="450"><stop offset="0" stop-color="{HAIR}"/>'
+             f'<stop offset="1" stop-color="{HAIR}" stop-opacity=".3"/></linearGradient>'
+             f'<linearGradient id="beard" gradientUnits="userSpaceOnUse" x1="0" y1="465" x2="0" y2="730"><stop offset="0" stop-color="{HAIR}" stop-opacity=".25"/>'
+             f'<stop offset="1" stop-color="{HAIR}"/></linearGradient></defs>')
+    head = ("M188 300C188 140 280 38 446 38S704 140 704 290C704 380 690 430 682 465C690 530 680 610 660 660"
+            "C620 760 545 850 446 850S272 760 232 660C212 610 202 530 208 465C200 430 188 380 188 300Z")
+    o.append(f'<path d="{head}" fill="{SKIN}" stroke="{c["rim"]}" stroke-width="12"/>')
+    # cropped hair with a square hairline, fading down the sides
+    o.append('<path fill="url(#hair)" d="M188 300C188 140 280 38 446 38S704 140 704 290C704 370 692 420 682 465C676 410 668 370 660 340'
+             'C654 312 645 300 636 292C640 260 645 235 640 195C605 148 530 122 446 122S287 148 252 195C247 235 248 260 254 274'
+             'C250 295 240 310 232 330C218 370 212 420 208 465C198 420 188 370 188 300Z"/>')
+    # beard along the jaw
+    o.append('<path fill="url(#beard)" d="M208 465C206 520 210 545 216 560C235 610 270 648 298 664C306 695 310 722 324 745C338 768 362 768 382 761'
+             'C410 750 428 746 446 746S482 750 510 761C530 768 554 768 568 745C582 722 586 695 594 664C622 648 657 610 676 560'
+             'C682 545 686 520 682 465C690 530 680 610 660 660C620 760 545 850 446 850S272 760 232 660C212 610 202 530 208 465Z"/>')
+    # the heavy brows
+    o.append(f'<g class="brow" fill="{HAIR}"><path d="M250 368C252 332 290 296 350 294C378 293 390 296 392 304L405 334C340 328 285 336 250 368Z"/>'
+             '<path d="M642 368C640 332 602 296 542 294C514 293 502 296 500 304L487 334C552 328 607 336 642 368Z"/></g>')
     o.append('<g class="open">')
-    for x in (200, 264):
-        o.append(f'<g class="blink"><ellipse cx="{x}" cy="135" rx="20" ry="23" fill="#fff"/>'
-                 f'<g class="eyes"><circle cx="{x}" cy="139" r="10" fill="{FACE}"/><circle cx="{x+4}" cy="135" r="3" fill="#fff"/></g></g>')
+    for x in (332, 560):
+        o.append(f'<g class="blink"><ellipse cx="{x}" cy="414" rx="52" ry="56" fill="#fff"/>'
+                 f'<g class="eyes"><circle cx="{x}" cy="424" r="29" fill="{FACE}"/><circle cx="{x+11}" cy="411" r="10" fill="#fff"/></g></g>')
     o.append("</g>")
-    o.append(f'<path class="happy" opacity="0" {face} d="M184 140q16-24 32 0M248 140q16-24 32 0"/>')
-    o.append(f'<path {face} d="M216 170q16 14 32 0"/>')
+    face = f'fill="none" stroke="{FACE}" stroke-linecap="round" stroke-linejoin="round"'
+    o.append(f'<path class="happy" opacity="0" {face} stroke-width="24" d="M286 430q46-58 92 0M514 430q46-58 92 0"/>')
+    o.append(f'<path {face} stroke-width="15" stroke-opacity=".45" d="M430 470q-8 52-20 68q36 22 72 0"/>')
+    # open smile tucked under the moustache
+    o.append(f'<path fill="{FACE}" d="M362 620Q446 634 530 620Q508 694 446 694T362 620Z"/><path fill="#fff" d="M378 626Q446 638 514 626L504 648Q446 658 388 648Z"/>')
+    o.append(f'<path fill="{HAIR}" d="M314 664C310 632 314 612 322 603C346 577 392 563 430 563C440 563 440 572 446 572S452 563 462 563'
+             'C500 563 546 577 570 603C580 613 580 634 576 664C548 632 508 608 470 610C458 610 456 618 446 618S434 610 422 610C384 608 344 632 314 664Z"/>')
+    o.append("</g>")
+    # headphones
+    o.append(f'<path {stroke(width=8)} d="M167 100C160 -40 304 -40 297 100"/>')
+    for x in (156, 286):
+        o.append(f'<rect x="{x}" y="86" width="22" height="46" rx="10" fill="{c["ink"]}"/>')
     o.append("</g>")
 
     # laptop (its back faces us), with the IA. mark
-    o.append(f'<path d="M152 188h160a10 10 0 0 1 10 11l-6 51H148l-6-51a10 10 0 0 1 10-11z" fill="{c["ink"]}"/>')
-    o.append(f'<circle cx="232" cy="219" r="9" fill="{c["tan"]}"/>')
+    o.append(f'<path d="M164 208h136a9 9 0 0 1 9 10l-4 32H159l-4-32a9 9 0 0 1 9-10z" fill="{c["ink"]}"/>')
+    o.append(f'<circle cx="232" cy="229" r="8" fill="{c["tan"]}"/>')
     o.append(f'<rect x="128" y="244" width="208" height="10" rx="5" fill="{c["brick"]}"/>')
     # hands on the keys; the right one does the flicking
     o.append(f'<g class="tap"><circle cx="128" cy="236" r="17" fill="{SKIN}" stroke="{c["bg"]}" stroke-width="4"/></g>')
@@ -109,7 +136,7 @@ def render(narrow, c, G, keys):
             x -= g["w"] / 2
         return f'<path transform="translate({x:.1f} {y})" fill="{c[col]}" d="{g["d"]}"/>'
 
-    title = "Meet Dot, who does the wiring: typing away, spotting a bug, flicking it off and looking pleased."
+    title = "Meet the one who does the wiring: typing away, spotting a bug, flicking it off and looking pleased."
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{title}">',
          f"<title>{title}</title><style>{CSS}</style>",
          f'<rect width="{W}" height="{H}" rx="14" fill="{c["bg"]}"/>']

@@ -7,8 +7,8 @@ sys.path.insert(0, str(ROOT / "build"))
 import mascot
 D = json.loads((ROOT / "build/data.json").read_text())
 THEMES = {
-    "dark":  dict(bg="#0f0e0c", ink="#e8e2d8", dim="#9a948a", rule="#34312c", tan="#d09a6c", brick="#7d776d"),
-    "light": dict(bg="#f6f6f4", ink="#171614", dim="#5f5b54", rule="#d4d2cc", tan="#9a5b2c", brick="#8f8a81"),
+    "dark":  dict(bg="#0f0e0c", rim="#6b6458", ink="#e8e2d8", dim="#9a948a", rule="#34312c", tan="#d09a6c", brick="#7d776d"),
+    "light": dict(bg="#f6f6f4", rim="#f6f6f4", ink="#171614", dim="#5f5b54", rule="#d4d2cc", tan="#9a5b2c", brick="#8f8a81"),
 }
 day = lambda s: dt.date.fromisoformat(s)
 nice = lambda s: f"{day(s).day} {day(s):%b %Y}"
@@ -191,7 +191,7 @@ layouts = {"hero": (hero(False), hero(True)), "ledger": (ledger(False), ledger(T
 DOT = {name: T(*args[:2], args[2], args[3], 0.0, args[4]) for name, args in mascot.TEXTS.items()}
 G = outline()
 titles = {
-    "mascot": "Meet Dot, who does the wiring: typing away, spotting a bug, flicking it off and looking pleased.",
+    "mascot": "Meet the one who does the wiring: typing away, spotting a bug, flicking it off and looking pleased.",
     "hero": f"Ishraq Alavi, product builder. I make the part you touch, then build what it hides. A chart of {D['commits']} commits by week, {nice(D['from'])} to {nice(D['to'])}.",
     "ledger": f"{D['commits']} commits, {D['prsMerged']} pull requests merged, {D['activeDays']} days with a commit, {D['repos']} repositories.",
 }

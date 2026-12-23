@@ -11,7 +11,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/mascot-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="assets/mascot-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/mascot-dark.svg">
-  <img alt="Meet Dot, who does the wiring: typing away, spotting a bug, flicking it off and looking pleased." src="assets/mascot-light.svg" width="100%">
+  <img alt="Meet the one who does the wiring: typing away, spotting a bug, flicking it off and looking pleased." src="assets/mascot-light.svg" width="100%">
 </picture>
 
 <picture>
