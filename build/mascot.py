@@ -83,12 +83,16 @@ def _scene(c, text):
              '<path d="M642 368C640 332 602 296 542 294C514 293 502 296 500 304L487 334C552 328 607 336 642 368Z"/></g>')
     o.append('<g class="open">')
     for x in (332, 560):
-        o.append(f'<g class="blink"><ellipse cx="{x}" cy="414" rx="52" ry="56" fill="#fff"/>'
-                 f'<g class="eyes"><circle cx="{x}" cy="424" r="29" fill="{FACE}"/><circle cx="{x+11}" cy="411" r="10" fill="#fff"/></g></g>')
+        o.append(f'<g class="blink"><ellipse cx="{x}" cy="414" rx="37" ry="39" fill="#fff"/>'
+                 f'<g class="eyes"><circle cx="{x}" cy="419" r="21" fill="{FACE}"/><circle cx="{x+8}" cy="410" r="7" fill="#fff"/></g></g>')
     o.append("</g>")
     face = f'fill="none" stroke="{FACE}" stroke-linecap="round" stroke-linejoin="round"'
     o.append(f'<path class="happy" opacity="0" {face} stroke-width="24" d="M286 430q46-58 92 0M514 430q46-58 92 0"/>')
     o.append(f'<path {face} stroke-width="15" stroke-opacity=".45" d="M430 470q-8 52-20 68q36 22 72 0"/>')
+    # thin-framed glasses: two lenses, a bridge and the arms back to the ears
+    o.append(f'<g fill="none" stroke="{FACE}" stroke-width="9" stroke-linecap="round">'
+             '<rect x="265" y="368" width="134" height="102" rx="40"/><rect x="493" y="368" width="134" height="102" rx="40"/>'
+             '<path d="M399 402q47-24 94 0M265 400L196 388M627 400L696 388"/></g>')
     # open smile tucked under the moustache
     o.append(f'<path fill="{FACE}" d="M362 620Q446 634 530 620Q508 694 446 694T362 620Z"/><path fill="#fff" d="M378 626Q446 638 514 626L504 648Q446 658 388 648Z"/>')
     o.append(f'<path fill="{HAIR}" d="M314 664C310 632 314 612 322 603C346 577 392 563 430 563C440 563 440 572 446 572S452 563 462 563'
