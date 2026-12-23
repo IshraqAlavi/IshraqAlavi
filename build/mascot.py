@@ -14,6 +14,8 @@ TEXTS = {
 FACE = "#171614"  # Dot's features stay dark on the orange body in both themes
 SKIN = "#dfaa78"
 HAIR = "#1d1815"
+SHIRT = "#3f6e8c"
+SHIRT_DARK = "#2b4f68"
 
 
 def _frames(name, stops):
@@ -59,8 +61,9 @@ def _scene(c, text):
         o.append(f'<g class="{cls}"{hide}>{text(key, 425, 47, "ink")}</g>')
 
     o.append('<g class="body">')
-    # orange hoodie
-    o.append(f'<path d="M136 252c0-46 42-66 96-66s96 20 96 66z" fill="{c["tan"]}"/>')
+    # blue t-shirt with short sleeves
+    o.append(f'<path d="M124 252L130 222Q138 196 170 188L206 180H258L294 188Q326 196 334 222L340 252Z" fill="{SHIRT}"/>')
+    o.append(f'<path {stroke(SHIRT_DARK,4)} d="M154 212L148 250M310 212L316 250"/>')
     # The head follows the shape of the face mark it is based on, drawn in the mark's own 890 x 890 space
     o.append('<g transform="translate(126.7 7) scale(.236)">')
     o.append(f'<defs><linearGradient id="hair" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="450"><stop offset="0" stop-color="{HAIR}"/>'
@@ -101,6 +104,8 @@ def _scene(c, text):
     o.append(f'<path fill="{HAIR}" d="M314 664C310 632 314 612 322 603C346 577 392 563 430 563C440 563 440 572 446 572S452 563 462 563'
              'C500 563 546 577 570 603C580 613 580 634 576 664C548 632 508 608 470 610C458 610 456 618 446 618S434 610 422 610C384 608 344 632 314 664Z"/>')
     o.append("</g>")
+    # ribbed crew neckline, following the jaw
+    o.append(f'<path {stroke(SHIRT_DARK,9)} d="M183 185Q198 212 232 213Q266 212 281 185"/>')
     # headphones
     o.append(f'<path {stroke(width=8)} d="M167 100C160 -40 304 -40 297 100"/>')
     for x in (156, 286):
