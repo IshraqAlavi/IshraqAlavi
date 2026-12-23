@@ -93,9 +93,11 @@ def _scene(c, text):
     o.append(f'<g fill="none" stroke="{FACE}" stroke-width="9" stroke-linecap="round">'
              '<rect x="255" y="357" width="154" height="122" rx="48"/><rect x="483" y="357" width="154" height="122" rx="48"/>'
              '<path d="M409 400q37-22 74 0M255 398L196 386M637 398L696 386"/></g>')
-    # closed-mouth smile under the moustache, with a little crease at each corner
-    o.append(f'<path {face} stroke-width="19" d="M376 638Q446 694 516 638"/>')
-    o.append(f'<path {face} stroke-width="11" d="M364 646q10-6 16-18M528 646q-10-6-16-18"/>')
+    # a slightly open smile: corners lifted, top teeth, a hint of tongue
+    o.append(f'<path fill="#3a1f1c" stroke="{FACE}" stroke-width="9" stroke-linejoin="round" d="M366 626Q446 660 526 626C514 674 484 696 446 696S378 674 366 626Z"/>')
+    o.append('<path fill="#fff" d="M379 637Q446 663 513 637Q508 653 499 662Q446 678 393 662Q384 653 379 637Z"/>')
+    o.append('<path fill="#d9776a" d="M412 686Q446 666 480 686Q464 692 446 692T412 686Z"/>')
+    o.append(f'<path {face} stroke-width="10" d="M354 632q10-2 16-14M538 632q-10-2-16-14"/>')
     o.append(f'<path fill="{HAIR}" d="M314 664C310 632 314 612 322 603C346 577 392 563 430 563C440 563 440 572 446 572S452 563 462 563'
              'C500 563 546 577 570 603C580 613 580 634 576 664C548 632 508 608 470 610C458 610 456 618 446 618S434 610 422 610C384 608 344 632 314 664Z"/>')
     o.append("</g>")
