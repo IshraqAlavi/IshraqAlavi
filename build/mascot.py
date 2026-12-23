@@ -91,10 +91,11 @@ def _scene(c, text):
     o.append(f'<path {face} stroke-width="15" stroke-opacity=".45" d="M430 470q-8 52-20 68q36 22 72 0"/>')
     # thin-framed glasses: two lenses, a bridge and the arms back to the ears
     o.append(f'<g fill="none" stroke="{FACE}" stroke-width="9" stroke-linecap="round">'
-             '<rect x="265" y="368" width="134" height="102" rx="40"/><rect x="493" y="368" width="134" height="102" rx="40"/>'
-             '<path d="M399 402q47-24 94 0M265 400L196 388M627 400L696 388"/></g>')
-    # open smile tucked under the moustache
-    o.append(f'<path fill="{FACE}" d="M362 620Q446 634 530 620Q508 694 446 694T362 620Z"/><path fill="#fff" d="M378 626Q446 638 514 626L504 648Q446 658 388 648Z"/>')
+             '<rect x="255" y="357" width="154" height="122" rx="48"/><rect x="483" y="357" width="154" height="122" rx="48"/>'
+             '<path d="M409 400q37-22 74 0M255 398L196 386M637 398L696 386"/></g>')
+    # closed-mouth smile under the moustache, with a little crease at each corner
+    o.append(f'<path {face} stroke-width="19" d="M376 638Q446 694 516 638"/>')
+    o.append(f'<path {face} stroke-width="11" d="M364 646q10-6 16-18M528 646q-10-6-16-18"/>')
     o.append(f'<path fill="{HAIR}" d="M314 664C310 632 314 612 322 603C346 577 392 563 430 563C440 563 440 572 446 572S452 563 462 563'
              'C500 563 546 577 570 603C580 613 580 634 576 664C548 632 508 608 470 610C458 610 456 618 446 618S434 610 422 610C384 608 344 632 314 664Z"/>')
     o.append("</g>")
@@ -106,7 +107,7 @@ def _scene(c, text):
 
     # laptop (its back faces us), with the Apple mark
     o.append(f'<path d="M164 208h136a9 9 0 0 1 9 10l-4 32H159l-4-32a9 9 0 0 1 9-10z" fill="{c["ink"]}"/>')
-    o.append(f'<path transform="translate(219.4 214) scale(1.05)" fill="{c["bg"]}" d="M12 8C9 8 7.5 6 4.5 7.5C1 9 0 13 .5 16.5C1.2 21.5 5 27.5 8 27.5'
+    o.append(f'<path transform="translate(223.6 219.4) scale(.7)" fill="{c["bg"]}" d="M12 8C9 8 7.5 6 4.5 7.5C1 9 0 13 .5 16.5C1.2 21.5 5 27.5 8 27.5'
              'C9.8 27.5 10.2 26.5 12 26.5S14.2 27.5 16 27.5C19 27.5 21.5 23 23 19.5C20 18.2 18.8 16 19 13.5C19.2 11.3 20.3 9.8 22 8.8'
              'C20.5 7 18.5 6.8 17 7C14.8 7.3 13.8 8 12 8ZM11.8 6.5C11.5 3.5 14 .5 17.2 0C17.6 3.2 15 6.4 11.8 6.5Z"/>')
     o.append(f'<rect x="128" y="244" width="208" height="10" rx="5" fill="{c["brick"]}"/>')
