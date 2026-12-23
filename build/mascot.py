@@ -100,9 +100,11 @@ def _scene(c, text):
         o.append(f'<rect x="{x}" y="86" width="22" height="46" rx="10" fill="{c["ink"]}"/>')
     o.append("</g>")
 
-    # laptop (its back faces us), with the IA. mark
+    # laptop (its back faces us), with the Apple mark
     o.append(f'<path d="M164 208h136a9 9 0 0 1 9 10l-4 32H159l-4-32a9 9 0 0 1 9-10z" fill="{c["ink"]}"/>')
-    o.append(f'<circle cx="232" cy="229" r="8" fill="{c["tan"]}"/>')
+    o.append(f'<path transform="translate(219.4 214) scale(1.05)" fill="{c["bg"]}" d="M12 8C9 8 7.5 6 4.5 7.5C1 9 0 13 .5 16.5C1.2 21.5 5 27.5 8 27.5'
+             'C9.8 27.5 10.2 26.5 12 26.5S14.2 27.5 16 27.5C19 27.5 21.5 23 23 19.5C20 18.2 18.8 16 19 13.5C19.2 11.3 20.3 9.8 22 8.8'
+             'C20.5 7 18.5 6.8 17 7C14.8 7.3 13.8 8 12 8ZM11.8 6.5C11.5 3.5 14 .5 17.2 0C17.6 3.2 15 6.4 11.8 6.5Z"/>')
     o.append(f'<rect x="128" y="244" width="208" height="10" rx="5" fill="{c["brick"]}"/>')
     # hands on the keys; the right one does the flicking
     o.append(f'<g class="tap"><circle cx="128" cy="236" r="17" fill="{SKIN}" stroke="{c["bg"]}" stroke-width="4"/></g>')
